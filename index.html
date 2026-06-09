@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natalie Xu · 许灵川 — GTM & Growth</title>
+  <style>
+    :root {
+      --bg: #fbf4ea;
+      --surface: #ffffff;
+      --surface2: #fcefe2;
+      --border: rgba(120,80,50,0.12);
+      --accent: #e26a47;
+      --accent2: #c2480f;
+      --text: #2f2620;
+      --muted: #8d7c6d;
+      --success: #16a34a;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'PingFang SC', 'SF Pro Text', system-ui, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(251,244,234,0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Language toggle ── */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── Hero ── */
+    .hero { padding: 140px 0 70px; position: relative; }
+    .hero-glow {
+      position: absolute;
+      top: 60px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(226,106,71,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--accent2);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 62px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      line-height: 1.1;
+    }
+    .hero h1 .cn {
+      display: block;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 400;
+      letter-spacing: 4px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .hero-tagline {
+      font-size: clamp(16px, 2.4vw, 20px);
+      color: var(--muted);
+      margin: 24px 0 34px;
+      max-width: 600px;
+      line-height: 1.65;
+    }
+    .hero-tagline strong { color: var(--accent2); font-weight: 600; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--surface2); transform: translateY(-1px); }
+
+    /* ── Metrics ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 50px 0;
+    }
+    .metric { background: var(--surface); padding: 24px 18px; text-align: center; }
+    .metric-num { font-size: 27px; font-weight: 700; color: var(--accent2); letter-spacing: -1px; line-height: 1; }
+    .metric-label { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+    /* ── Sections ── */
+    section { padding: 60px 0; }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .about-text { font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 700px; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    /* ── Why grid ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .why-icon { font-size: 22px; margin-bottom: 12px; }
+    .why-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .why-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .job { position: relative; padding: 0 0 46px 28px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 8px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(226,106,71,0.5);
+    }
+    .job-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .job-company { font-size: 17px; font-weight: 600; color: var(--text); }
+    .job-period {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .job-role { font-size: 13px; color: var(--accent2); margin-bottom: 4px; font-weight: 600; }
+    .job-loc { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .job-desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .bullets li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .bullets li strong { color: var(--text); font-weight: 600; }
+
+    /* ── Recent / highlight cards ── */
+    .recent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .recent-card {
+      background: linear-gradient(135deg, rgba(226,106,71,0.07) 0%, rgba(217,119,6,0.04) 100%);
+      border: 1px solid rgba(226,106,71,0.2);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .recent-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--accent2);
+      background: rgba(226,106,71,0.13);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .recent-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .recent-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .skill-card h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stag {
+      font-size: 13px;
+      padding: 4px 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    /* ── Education ── */
+    .edu-cards { display: flex; flex-direction: column; gap: 16px; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .edu-school { font-size: 16px; font-weight: 600; }
+    .edu-degree { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .edu-year {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      background: var(--surface2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+    .edu-gpa {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(22,163,74,0.13);
+      color: var(--success);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ── Jike ── */
+    .jike-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    .jike-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .jtag {
+      font-size: 13px;
+      padding: 5px 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text);
+    }
+    .jike-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent2);
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .jike-link:hover { text-decoration: underline; }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(226,106,71,0.10) 0%, rgba(217,119,6,0.06) 100%);
+      border: 1px solid rgba(226,106,71,0.22);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+    }
+    .contact-box h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 12px; }
+    .contact-box p { color: var(--muted); font-size: 15px; margin-bottom: 28px; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* lang visibility */
+    [data-lang-en] { display: none; }
+    html[lang="en"] [data-lang-zh] { display: none; }
+    html[lang="en"] [data-lang-en] { display: revert; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 120px 0 50px; }
+      .contact-box { padding: 32px 24px; }
+      .job-header { flex-direction: column; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="inner">
+    <a class="nav-logo" href="#">Natalie Xu</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#why"><span data-lang-zh>优势</span><span data-lang-en>Why me</span></a></li>
+        <li><a href="#experience"><span data-lang-zh>经历</span><span data-lang-en>Experience</span></a></li>
+        <li><a href="#skills"><span data-lang-zh>技能</span><span data-lang-en>Skills</span></a></li>
+        <li><a href="#contact"><span data-lang-zh>联系</span><span data-lang-en>Contact</span></a></li>
+      </ul>
+      <div class="lang-toggle">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">中</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-label">
+      <span data-lang-zh>Open to GTM / Growth roles</span>
+      <span data-lang-en>Open to GTM / Growth roles</span>
+    </div>
+    <h1>
+      Natalie Xu
+      <span class="cn">许 灵 川</span>
+    </h1>
+    <p class="hero-tagline">
+      <span data-lang-zh>
+        把产品带到全球市场的 <strong>GTM & 增长操盘手</strong>。<br>
+        从 <strong>Wayfair → 字节 → 美团国际</strong> 一路做电商出海增长，<br>
+        现在专注帮 <strong>AI 产品出海</strong> 跑通从 0 到规模化的市场进入。
+      </span>
+      <span data-lang-en>
+        <strong>Go-to-market & growth operator</strong> for products going global.<br>
+        Cross-border growth across <strong>Wayfair → ByteDance → Meituan Intl.</strong><br>
+        Now focused on taking <strong>AI products to global markets</strong> — from 0 to scale.
+      </span>
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:lxu0101@gmail.com" class="btn btn-primary">
+        ✉ <span data-lang-zh>发邮件给我</span><span data-lang-en>Get in touch</span>
+      </a>
+      <a href="https://m.okjike.com/originalPosts/6804ff2bdc6b6d4853c7ead6" target="_blank" rel="noopener" class="btn btn-ghost">
+        <span data-lang-zh>即刻主页 →</span><span data-lang-en>Read my notes →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Metrics -->
+<div class="container">
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-num">~40%</div>
+      <div class="metric-label"><span data-lang-zh>负责商家<br>GMV 年增长</span><span data-lang-en>YoY GMV growth<br>for my accounts</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">66K</div>
+      <div class="metric-label"><span data-lang-zh>大促战役<br>召回沉默用户</span><span data-lang-en>dormant users<br>re-engaged</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">7,000+</div>
+      <div class="metric-label"><span data-lang-zh>高价值用户<br>精准获客</span><span data-lang-en>high-value users<br>acquired</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">600+</div>
+      <div class="metric-label"><span data-lang-zh>品牌商家<br>规模化增长</span><span data-lang-en>brand merchants<br>scaled</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">$800K</div>
+      <div class="metric-label"><span data-lang-zh>积压库存<br>半年变现</span><span data-lang-en>dead stock<br>monetized in 6 mo</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>关于我</span><span data-lang-en>About</span></div>
+    <p class="about-text">
+      <span data-lang-zh>
+        我是一个 <strong>用数据把增长跑出来</strong> 的 GTM 操盘手。美国文理学院计量经济学 + 政府学背景、哥大交换，
+        中英双语，天然适应跨文化、出海的工作节奏。
+        职业路径横跨 <strong>Wayfair 跨境电商、字节抖音电商战略、美团国际版 Keeta 出海增长</strong>——
+        三段都在做同一件事：<strong>搞清楚“人货场”的匹配，然后把市场进入、获客、留存和变现的全漏斗跑通。</strong>
+        现在我把这套能力带到 AI 赛道，专注帮 <strong>AI 软件产品出海</strong>。
+      </span>
+      <span data-lang-en>
+        I'm a GTM operator who <strong>turns data into growth</strong>. US liberal-arts background in econometrics &
+        government (Smith College), exchange at Columbia, fully bilingual — built for cross-border, go-global work.
+        My path spans <strong>Wayfair cross-border commerce, ByteDance / Douyin e-commerce strategy, and Meituan
+        International (Keeta) growth</strong> — all the same job at heart:
+        <strong>figure out the demand–supply–channel fit, then run the full funnel from market entry to acquisition,
+        retention and monetization.</strong> Now I'm bringing that to <strong>AI software going global.</strong>
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- Why me -->
+<section id="why">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>为什么适合 AI 出海 GTM</span><span data-lang-en>Why I fit AI cross-border GTM</span></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🚀</div>
+        <h4><span data-lang-zh>0→1 市场进入</span><span data-lang-en>0→1 go-to-market</span></h4>
+        <p><span data-lang-zh>在 Keeta 从 0 搭建“多人餐”新业务线 C 端，适合早期 AI 公司从无到有跑通 GTM。</span><span data-lang-en>Built Keeta's "group dining" business line from scratch — the muscle early-stage AI companies need to stand up GTM.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <h4><span data-lang-zh>全漏斗增长</span><span data-lang-en>Full-funnel growth</span></h4>
+        <p><span data-lang-zh>获客、激活、召回、变现全链路实操，用 AB 测试和数据看板驱动可复制的增长机制。</span><span data-lang-en>Acquisition, activation, re-engagement, monetization — driven by A/B testing and dashboards into repeatable engines.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌏</div>
+        <h4><span data-lang-zh>出海原生</span><span data-lang-en>Cross-border native</span></h4>
+        <p><span data-lang-zh>香港、美国、中国多市场经验，中英双语 + 美式教育，理解本地化与跨文化落地。</span><span data-lang-en>Hong Kong, US & China markets, bilingual with US education — fluent in localization and cross-cultural execution.</span></p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📣</div>
+        <h4><span data-lang-zh>需求生成</span><span data-lang-en>Demand generation</span></h4>
+        <p><span data-lang-zh>全渠道营销实操：站内广告、社媒、SEO、线下展会到 campaign 策划，会把产品讲清楚、卖出去。</span><span data-lang-en>Hands-on across paid, social, SEO, events and campaigns — I make products clear, and I make them sell.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>工作经历</span><span data-lang-en>Experience</span></div>
+    <div class="timeline">
+
+      <!-- Keeta -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-company"><span data-lang-zh>Keeta · 美团国际版</span><span data-lang-en>Keeta · Meituan International</span></div>
+          <div class="job-period">2025.06 — 2026.01</div>
+        </div>
+        <div class="job-role"><span data-lang-zh>增长 & GTM · 用户增长部门</span><span data-lang-en>Growth & GTM · User Growth</span></div>
+        <div class="job-loc">📍 <span data-lang-zh>香港，中国</span><span data-lang-en>Hong Kong, China</span></div>
+        <div class="job-desc"><span data-lang-zh>负责“多人餐”新业务线 C 端 0-1 搭建，提升高客单占比，挖掘增量人群与场景。</span><span data-lang-en>Built the C-side of a new "group dining" line 0-to-1; grew high-AOV share and unlocked new user segments.</span></div>
+        <ul class="bullets">
+          <li><span data-lang-zh><strong>变现：</strong>重构多人餐“人货场”漏斗（券包 / 供给 / 会场设计），多人餐 GMV 占比提升 <strong>2pp</strong></span><span data-lang-en><strong>Monetization:</strong> rebuilt the demand–supply–channel funnel (coupons / supply / storefront), lifting category GMV share <strong>+2pp</strong></span></li>
+          <li><span data-lang-zh><strong>高价值获客：</strong>落地 3 个标杆 campaign（场景 / 内容 / 供给三维度），精准拉新高端用户 <strong>~7,000</strong></span><span data-lang-en><strong>High-value acquisition:</strong> shipped 3 flagship campaigns across scenario / content / supply, acquiring <strong>~7,000</strong> premium users</span></li>
+          <li><span data-lang-zh><strong>留存召回：</strong>S 级双旦 GTM 战役，深折券包 + 游戏化玩法 + 品类招商，召回沉默用户 <strong>6.6 万</strong></span><span data-lang-en><strong>Re-engagement:</strong> S-tier holiday GTM campaign (deep-discount bundles + gamification + merchant sourcing) won back <strong>66K</strong> dormant users</span></li>
+        </ul>
+      </div>
+
+      <!-- ByteDance -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-company"><span data-lang-zh>Bytedance · 字节跳动</span><span data-lang-en>ByteDance</span></div>
+          <div class="job-period">2024.05 — 2025.02</div>
+        </div>
+        <div class="job-role"><span data-lang-zh>策略 & 增长运营 · 抖音电商战略</span><span data-lang-en>Strategy & Growth Ops · Douyin E-commerce Strategy</span></div>
+        <div class="job-loc">📍 <span data-lang-zh>上海，中国</span><span data-lang-en>Shanghai, China</span></div>
+        <div class="job-desc"><span data-lang-zh>负责抖音旗舰项目的 GTM 策略设计、规模化运营与流程优化，赋能品牌商家增长。</span><span data-lang-en>Owned GTM strategy, scaled operations and process design for Douyin's flagship merchant program.</span></div>
+        <ul class="bullets">
+          <li><span data-lang-zh><strong>GTM 策略设计：</strong>用 AB 测试校准准入门槛、系统绑定流量与活动权益，半年驱动旗舰商家 GMV 提升 <strong>~1%</strong>，机制可量化可迭代</span><span data-lang-en><strong>GTM strategy:</strong> calibrated entry criteria via A/B testing and tied traffic to activity perks, driving flagship merchant GMV <strong>+~1%</strong> in 6 months — measurable and iterable</span></li>
+          <li><span data-lang-zh><strong>规模化运营：</strong>跨部门统筹，保障 <strong>600+</strong> 高品牌力商家增长，治理违规店铺 <strong>700+</strong></span><span data-lang-en><strong>Scaled ops:</strong> orchestrated cross-functional resources to grow <strong>600+</strong> high-equity brands and clean up <strong>700+</strong> non-compliant stores</span></li>
+          <li><span data-lang-zh><strong>增长运营体系：</strong>搭建运营手册 + 周期复盘 + 数据看板，3 个月内商家体验分提升至 <strong>~90</strong>，高于对照组 10 分</span><span data-lang-en><strong>Growth ops system:</strong> built playbooks, review cadences and dashboards — merchant experience score reached <strong>~90</strong> in 3 months, 10 pts above non-program peers</span></li>
+        </ul>
+      </div>
+
+      <!-- Wayfair category -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-company"><span data-lang-zh>Wayfair · 唯居汇（美国家居电商 Top 3）</span><span data-lang-en>Wayfair (US home-goods Top 3)</span></div>
+          <div class="job-period">2022.08 — 2024.01</div>
+        </div>
+        <div class="job-role"><span data-lang-zh>KA 增长 & 品类营销 · 品类管理</span><span data-lang-en>KA Growth & Category Marketing · Category Mgmt</span></div>
+        <div class="job-loc">📍 <span data-lang-zh>上海，中国</span><span data-lang-en>Shanghai, China</span></div>
+        <div class="job-desc"><span data-lang-zh>负责 KA 商家的增长经营：经营分析、新品全渠道营销、商品策略与市场研究。</span><span data-lang-en>Drove KA merchant growth: performance analysis, omni-channel new-product marketing, product strategy & market research.</span></div>
+        <ul class="bullets">
+          <li><span data-lang-zh><strong>客户增长：</strong>拆解转化漏斗 + 行业对标，优化备货与促销，负责商家 GMV 年环比增长 <strong>~40%</strong></span><span data-lang-en><strong>Account growth:</strong> broke down the conversion funnel and benchmarked the market to grow my accounts' GMV <strong>~40% YoY</strong></span></li>
+          <li><span data-lang-zh><strong>全渠道需求生成：</strong>主导新品全渠道 GTM（站内广告 + 社媒 + 线下展会 + 站外引流），新品稳定出单并积累 30-40 条评价</span><span data-lang-en><strong>Omni-channel demand gen:</strong> led new-product GTM across paid, social, trade shows and off-site traffic — driving steady sales and 30–40 reviews per launch</span></li>
+          <li><span data-lang-zh><strong>商品 & 定价策略：</strong>对爆品下滑归因，优化价格带 + 老品清仓 <strong>$10K+</strong> 并成功推新</span><span data-lang-en><strong>Product & pricing:</strong> diagnosed bestseller decline, optimized price tiers, cleared <strong>$10K+</strong> of legacy SKUs and launched replacements</span></li>
+          <li><span data-lang-zh><strong>市场研究：</strong>完成新兴类目分析 + 户外沙发 Top1 单品归因，输出策略报告获部门级认可</span><span data-lang-en><strong>Market research:</strong> analyzed emerging categories and reverse-engineered a #1 outdoor-sofa SKU — strategy report recognized at dept level</span></li>
+        </ul>
+      </div>
+
+      <!-- Wayfair supply chain -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-company"><span data-lang-zh>Wayfair · 唯居汇</span><span data-lang-en>Wayfair</span></div>
+          <div class="job-period">2022.01 — 2022.08</div>
+        </div>
+        <div class="job-role"><span data-lang-zh>供应链 & 运营 · 供应链管理</span><span data-lang-en>Supply Chain & Ops · Supply Chain Mgmt</span></div>
+        <div class="job-loc">📍 <span data-lang-zh>上海，中国</span><span data-lang-en>Shanghai, China</span></div>
+        <ul class="bullets">
+          <li><span data-lang-zh><strong>库存变现：</strong>制定分层清货策略（促销 / 多渠道 / 销货），半年销货 <strong>$800K</strong> 积压库存，占比 <strong>80%</strong></span><span data-lang-en><strong>Inventory monetization:</strong> built tiered clearance plays (promo / multi-channel / liquidation), moving <strong>$800K</strong> of dead stock — <strong>80%</strong> of the backlog — in 6 months</span></li>
+          <li><span data-lang-zh><strong>数据基建：</strong>搭建供应链-品类双部门 <strong>60 人</strong> 共用数据看板，每个供应商备数时间减少 <strong>2-3 小时</strong></span><span data-lang-en><strong>Data infra:</strong> built a shared dashboard for <strong>60</strong> people across two teams, cutting <strong>2–3 hrs</strong> of data prep per supplier</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Recent / AI & cross-border marketing -->
+<section id="recent">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>创业项目 · AI & 出海营销</span><span data-lang-en>Entrepreneurship Project · AI & Cross-border Marketing</span></div>
+    <div class="recent-grid">
+      <div class="recent-card">
+        <span class="recent-tag"><span data-lang-zh>AI 软件出海</span><span data-lang-en>AI software · go-global</span></span>
+        <h4><span data-lang-zh>AI 软件营销 · 出海 GTM</span><span data-lang-en>AI Software Marketing · Cross-border GTM</span></h4>
+        <p><span data-lang-zh>为初创企业操盘国内 / 出海营销，把 GTM、获客与增长方法直接用在 AI 软件产品上。</span><span data-lang-en>Running domestic & overseas marketing for startups — applying GTM, acquisition and growth methods directly to AI software products.</span></p>
+      </div>
+      <div class="recent-card">
+        <span class="recent-tag"><span data-lang-zh>DTC · 增长</span><span data-lang-en>DTC · growth</span></span>
+        <h4><span data-lang-zh>DTC 品牌 SEO</span><span data-lang-en>DTC Brand SEO</span></h4>
+        <p><span data-lang-zh>兼职操盘 DTC 品牌 SEO 增长，从关键词到内容到自然流量获客的完整实践。</span><span data-lang-en>Hands-on DTC brand SEO as a side project — from keywords to content to organic acquisition end-to-end.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>技能 & 语言</span><span data-lang-en>Skills & Languages</span></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4><span data-lang-zh>GTM & 增长</span><span data-lang-en>GTM & Growth</span></h4>
+        <div class="skill-tags">
+          <span class="stag"><span data-lang-zh>市场进入策略</span><span data-lang-en>Market entry</span></span>
+          <span class="stag"><span data-lang-zh>全漏斗增长</span><span data-lang-en>Full-funnel growth</span></span>
+          <span class="stag"><span data-lang-zh>用户获客</span><span data-lang-en>User acquisition</span></span>
+          <span class="stag"><span data-lang-zh>留存召回</span><span data-lang-en>Retention</span></span>
+          <span class="stag"><span data-lang-zh>变现 / 商业化</span><span data-lang-en>Monetization</span></span>
+          <span class="stag"><span data-lang-zh>0-1 搭建</span><span data-lang-en>0→1 building</span></span>
+          <span class="stag"><span data-lang-zh>AB 测试</span><span data-lang-en>A/B testing</span></span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><span data-lang-zh>营销 & 需求生成</span><span data-lang-en>Marketing & Demand Gen</span></h4>
+        <div class="skill-tags">
+          <span class="stag"><span data-lang-zh>全渠道营销</span><span data-lang-en>Omni-channel</span></span>
+          <span class="stag">SEO</span>
+          <span class="stag"><span data-lang-zh>内容营销</span><span data-lang-en>Content</span></span>
+          <span class="stag"><span data-lang-zh>社媒 / 付费</span><span data-lang-en>Social / Paid</span></span>
+          <span class="stag"><span data-lang-zh>Campaign 策划</span><span data-lang-en>Campaigns</span></span>
+          <span class="stag"><span data-lang-zh>新品营销</span><span data-lang-en>Product launch</span></span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><span data-lang-zh>数据 & 工具</span><span data-lang-en>Data & Tools</span></h4>
+        <div class="skill-tags">
+          <span class="stag">SQL / GBQ</span>
+          <span class="stag">Python</span>
+          <span class="stag">R</span>
+          <span class="stag"><span data-lang-zh>数据看板</span><span data-lang-en>Dashboards</span></span>
+          <span class="stag">ThinkCell / iSlide</span>
+          <span class="stag"><span data-lang-zh>谷歌数据分析认证</span><span data-lang-en>Google Data Analytics cert</span></span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><span data-lang-zh>出海 & 语言</span><span data-lang-en>Cross-border & Languages</span></h4>
+        <div class="skill-tags">
+          <span class="stag"><span data-lang-zh>跨境电商</span><span data-lang-en>Cross-border commerce</span></span>
+          <span class="stag"><span data-lang-zh>本地化</span><span data-lang-en>Localization</span></span>
+          <span class="stag"><span data-lang-zh>中文 · 母语</span><span data-lang-en>Chinese · native</span></span>
+          <span class="stag"><span data-lang-zh>English · fluent</span><span data-lang-en>English · fluent</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>教育背景</span><span data-lang-en>Education</span></div>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <div>
+          <div class="edu-school">Smith College</div>
+          <div class="edu-degree"><span data-lang-zh>本科 · 计量经济学 & 政府学（US News 文理学院前 15）</span><span data-lang-en>BA · Econometrics & Government (Top-15 US liberal arts college)</span></div>
+          <div class="edu-gpa">GPA 3.6 / 4.0</div>
+        </div>
+        <div class="edu-year">2017 — 2021</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-school">Columbia University</div>
+          <div class="edu-degree"><span data-lang-zh>交换生 · 经济学 & 政治科学</span><span data-lang-en>Exchange · Economics & Political Science</span></div>
+        </div>
+        <div class="edu-year">2019.09 — 2020.05</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Jike -->
+<section id="writing">
+  <div class="container">
+    <div class="section-title"><span data-lang-zh>我在写什么</span><span data-lang-en>What I write about</span></div>
+    <div class="jike-card">
+      <p style="color:var(--muted); font-size:15px; margin-bottom:20px; line-height:1.7;">
+        <span data-lang-zh>在即刻以 <strong style="color:var(--text)">@Natalie_Xu</strong> 写工作和生活里真实思考过的事，很多关于增长、出海和职业成长：</span>
+        <span data-lang-en>I write on Jike as <strong style="color:var(--text)">@Natalie_Xu</strong> — real reflections on growth, going global and career:</span>
+      </p>
+      <div class="jike-topics">
+        <span class="jtag">📈 <span data-lang-zh>业务 / 增长分析</span><span data-lang-en>Business & growth</span></span>
+        <span class="jtag">🌐 <span data-lang-zh>DTC 品牌 SEO</span><span data-lang-en>DTC brand SEO</span></span>
+        <span class="jtag">🚀 <span data-lang-zh>出海营销</span><span data-lang-en>Go-global marketing</span></span>
+        <span class="jtag">🧗 <span data-lang-zh>从贡献者到领导者</span><span data-lang-en>IC → leader</span></span>
+        <span class="jtag">💼 <span data-lang-zh>职业复盘</span><span data-lang-en>Career retros</span></span>
+        <span class="jtag">🔗 <span data-lang-zh>人脉管理</span><span data-lang-en>Networking</span></span>
+      </div>
+      <a class="jike-link" href="https://m.okjike.com/originalPosts/6804ff2bdc6b6d4853c7ead6" target="_blank" rel="noopener">
+        <span data-lang-zh>去即刻看看 →</span><span data-lang-en>Read on Jike →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2><span data-lang-zh>聊聊 AI 出海？</span><span data-lang-en>Let's talk AI × global</span></h2>
+      <p>
+        <span data-lang-zh>如果你在找一个能把 AI 产品带到全球市场的 GTM / 增长伙伴，欢迎随时聊。</span>
+        <span data-lang-en>If you're looking for a GTM / growth partner to take your AI product global, I'd love to chat.</span>
+      </p>
+      <div class="contact-links">
+        <a href="mailto:lxu0101@gmail.com" class="btn btn-primary">✉ lxu0101@gmail.com</a>
+        <a href="https://m.okjike.com/originalPosts/6804ff2bdc6b6d4853c7ead6" target="_blank" rel="noopener" class="btn btn-ghost">
+          <span data-lang-zh>即刻 @Natalie_Xu →</span><span data-lang-en>Jike @Natalie_Xu →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Natalie Xu · 许灵川 &nbsp;·&nbsp; <span data-lang-zh>GTM & 增长 · 让 AI 产品走向全球</span><span data-lang-en>GTM & Growth · taking AI products global</span></p>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  (function () {
+    var saved = 'zh';
+    try { saved = localStorage.getItem('lang') || 'zh'; } catch (e) {}
+    setLang(saved);
+  })();
+</script>
+
+</body>
+</html>
